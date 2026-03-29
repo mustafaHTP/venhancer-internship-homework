@@ -12,6 +12,11 @@ import * as HeapSort from "./heapsort.js";
  * 5. Heap sort
  */
 addEventListenersForButtons();
+updatePageContent();
+
+function updatePageContent() {
+    generateBubbleSortHtml();
+}
 
 function addEventListenersForButtons() {
     const bubbleSortButton = document.querySelector('[data-algo-type="bubble-sort"]');
