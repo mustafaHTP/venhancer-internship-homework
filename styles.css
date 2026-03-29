@@ -1,48 +1,194 @@
+* {
+    box-sizing: border-box;
+}
+
 body {
     margin: 0;
-    font-family: "Cascadia Code", sans-serif;
-    font-optical-sizing: auto;
-    font-weight: 700;
-    font-style: normal;
+    min-height: 100vh;
+    font-family: "Open Sans", "Cascadia Code", sans-serif;
+    background: linear-gradient(135deg,#0a0f45 0%,#23286f 40%,#0c1e5c 100%);
+    color: #f5f7ff;
 }
 
 .container {
     display: flex;
-    flex-direction: row;
+    flex-wrap: wrap;
+    min-height: 100vh;
 }
 
 .sidebar {
-    display: flex;
-    flex-direction: column;
-    background-color: cyan;
-    flex-grow: 1;
+    flex: 1 1 240px;
+    max-width: 280px;
+    background: rgba(7, 19, 57, 0.88);
+    border-right: 1px solid rgba(255,255,255,0.15);
+    padding: 1rem;
+    -webkit-backdrop-filter: blur(5px);
+    backdrop-filter: blur(5px);
 }
 
-.sidebar-header {}
+.sidebar-header {
+    font-size: 1.35rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    margin-bottom: 0.8rem;
+    color: #96a8ff;
+}
 
 .sidebar-list {
-    list-style-type: none;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.sidebar-list li + li {
+    margin-top: 0.5rem;
 }
 
 .btn-algorithm {
-    background-color: greenyellow;
-    border: none;
+    width: 100%;
+    text-align: left;
+    border: 1px solid rgba(255,255,255,0.22);
     border-radius: 10px;
-    margin: 0.2rem;
-    padding: 0.2rem;
+    background: linear-gradient(145deg,#2f65e5 0%, #7389ff 100%);
+    color: #fff;
+    font-size: 0.95rem;
+    font-weight: 700;
+    padding: 0.75rem 0.8rem;
     cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.25s ease;
+}
+
+.btn-algorithm:hover,
+.btn-algorithm:focus {
+    transform: translateY(-1px);
+    box-shadow: 0 7px 15px rgba(0,0,0,0.28);
+    background: linear-gradient(145deg,#4d80ff 0%, #9eaaff 100%);
 }
 
 .main {
+    flex: 3 1 520px;
+    padding: 1.4rem;
     display: flex;
-    flex-direction: column;
     justify-content: center;
     align-items: center;
-    background-color: coral;
-    flex-grow: 2;
+    background: linear-gradient(180deg, rgba(8,34,71,.8),rgba(8,34,71,.92) 70%,rgba(11,47,96,.96));
 }
 
-.header-section{
+.content {
+    width: min(100%, 720px);
+    background: rgba(15, 33, 77, 0.88);
+    border: 1px solid rgba(255,255,255,0.18);
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(8, 12, 33, 0.45);
+    padding: 1.3rem;
+    color: #e8edff;
+}
+
+.header-section {
+    margin: 0;
+    font-size: 1.6rem;
+    font-weight: 800;
     text-align: center;
-    margin: 1rem;
+    color: #b7c4ff;
+    letter-spacing: 0.02em;
+}
+
+.input-section,
+.result-section {
+    margin-top: 1rem;
+}
+
+.input-section label {
+    display: block;
+    font-weight: 700;
+    margin-bottom: 0.35rem;
+    color: #dde7ff;
+}
+
+.input-section input {
+    width: 100%;
+    padding: 0.75rem 0.85rem;
+    border-radius: 10px;
+    border: 1px solid rgba(250,250,250,0.25);
+    background: rgba(255,255,255,0.08);
+    color: #f7fbff;
+    font-size: 1rem;
+    outline: 3px solid transparent;
+}
+
+.input-section input:focus {
+    outline-color: #acc5ff;
+    border-color: #bad2ff;
+}
+
+.input-section button {
+    margin-top: 0.65rem;
+    background-color: #3c7dff;
+    border: none;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #fff;
+    padding: 0.65rem 0.9rem;
+    cursor: pointer;
+    transition: filter 0.2s, transform 0.2s;
+}
+
+.input-section button:hover {
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+}
+
+.result-section p,
+.result-section textarea {
+    margin: 0.35rem 0 0.3rem;
+}
+
+.result-section textarea {
+    width: 100%;
+    min-height: 90px;
+    padding: 0.7rem;
+    color: #0b1b4a;
+    background: #f8f8ff;
+    border: 1px solid #bed0ff;
+    border-radius: 10px;
+    resize: vertical;
+    font-weight: 600;
+}
+
+@media (max-width: 870px) {
+    .container {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        max-width: 100%;
+        border-right: none;
+        border-bottom: 1px solid rgba(255,255,255,0.14);
+    }
+
+    .main {
+        order: 2;
+        padding: 1rem;
+    }
+
+    .content {
+        margin: 0 auto;
+    }
+}
+
+@media (max-width: 560px) {
+    .btn-algorithm {
+        padding: 0.65rem 0.7rem;
+        font-size: 0.9rem;
+    }
+
+    .content {
+        padding: 1rem;
+    }
+
+    .header-section {
+        font-size: 1.35rem;
+    }
 }
