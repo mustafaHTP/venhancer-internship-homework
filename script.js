@@ -1,0 +1,181 @@
+import * as BubbleSort from "./bubblesort.js";
+import * as InsertionSort from "./insertionsort.js";
+import * as MergeSort from "./mergesort.js";
+import * as QuickSort from "./quicksort.js";
+import * as HeapSort from "./heapsort.js";
+
+/**
+ * 1. Bubble sort
+ * 2. Insertion sort
+ * 3. Merge sort
+ * 4. Quick sort
+ * 5. Heap sort
+ */
+addEventListenersForButtons();
+
+function addEventListenersForButtons() {
+    const bubbleSortButton = document.querySelector('[data-algo-type="bubble-sort"]');
+    if (!bubbleSortButton) {
+        console.log("Bubble Sort Button not found on the page");
+        return;
+    }
+    bubbleSortButton.addEventListener('click', generateBubbleSortHtml);
+
+    const insertionSortButton = document.querySelector('[data-algo-type="insertion-sort"]');
+    if (!insertionSortButton) {
+        console.log("Insertion Sort Button not found on the page");
+        return;
+    }
+    insertionSortButton.addEventListener('click', generateInsertionSortHtml);
+
+    const mergeSortButton = document.querySelector('[data-algo-type="merge-sort"]');
+    if (!mergeSortButton) {
+        console.log("Merge Sort Button not found on the page");
+        return;
+    }
+    mergeSortButton.addEventListener('click', generateMergeSortHtml);
+
+    const quickSortButton = document.querySelector('[data-algo-type="quick-sort"]');
+    if (!quickSortButton) {
+        console.log("Quick Sort Button not found on the page");
+        return;
+    }
+    quickSortButton.addEventListener('click', generateQuickSortHtml);
+
+    const heapSortButton = document.querySelector('[data-algo-type="heap-sort"]');
+    if (!heapSortButton) {
+        console.log("Heap Sort Button not found on the page");
+        return;
+    }
+    heapSortButton.addEventListener('click', generateHeapSortHtml);
+}
+
+function generateBubbleSortHtml() {
+    const mainElement = getMainElement();
+    if (!mainElement) { console.log('main element not found!'); return; }
+
+    mainElement.innerHTML = `
+        <div class="content">
+            <div class="header-section">Bubble Sort</div>
+            <div class="input-section">
+                <label for="bubble-sort-input">Algorithm Input</label>
+                <input id="bubble-sort-input" type="text" aria-label="algorithm-input">
+                <button id="bubble-sort-input-btn" type="button">OK</button>
+            </div>
+            <div class="result-section">
+                <p>Result</p>
+                <textarea id="bubble-sort-result" readonly>1 - 2 - 3 - 4</textarea>
+            </div>
+        </div>
+    `;
+
+    const bubbleSortInputButton = document.querySelector("#bubble-sort-input-btn");
+    if (!bubbleSortInputButton) {
+        console.log("Bubble Sort Input Button not found!");
+        return;
+    }
+    bubbleSortInputButton.addEventListener("click", () => BubbleSort.perform());
+}
+
+function generateInsertionSortHtml() {
+    const mainElement = getMainElement();
+    if (!mainElement) { console.log('main element not found!'); return; }
+
+    mainElement.innerHTML = `
+        <div class="content">
+            <div class="header-section">Insertion Sort</div>
+            <div class="input-section">
+                <label for="insertion-sort-input">Algorithm Input</label>
+                <input id="insertion-sort-input" type="text" aria-label="algorithm-input">
+                <button id="insertion-sort-input-btn" type="button">OK</button>
+            </div>
+            <div class="result-section">
+                <p>Result</p>
+                <textarea id="insertion-sort-result" readonly>1 - 2 - 3 - 4</textarea>
+            </div>
+        </div>
+    `;
+
+    const insertionSortInputButton = document.querySelector("#insertion-sort-input-btn");
+    if (!insertionSortInputButton) {
+        console.log("Insertion Sort Input Button not found!");
+        return;
+    }
+    insertionSortInputButton.addEventListener("click", () => InsertionSort.perform());
+}
+
+function generateMergeSortHtml() {
+    const mainElement = getMainElement();
+    if (!mainElement) { console.log('main element not found!'); return; }
+
+    mainElement.innerHTML = `
+        <div class="content">
+            <div class="header-section">Merge Sort</div>
+            <div class="input-section">
+                <label for="merge-sort-input">Algorithm Input</label>
+                <input id="merge-sort-input" type="text" aria-label="algorithm-input">
+                <button id="merge-sort-input-btn" type="button">OK</button>
+            </div>
+            <div class="result-section">
+                <p>Result</p>
+                <textarea id="merge-sort-result" readonly>1 - 2 - 3 - 4</textarea>
+            </div>
+        </div>
+    `;
+
+    const mergeSortInputButton = document.querySelector("#merge-sort-input-btn");
+    if (!mergeSortInputButton) { console.log("Merge Sort Input Button not found!"); return; }
+    mergeSortInputButton.addEventListener("click", () => MergeSort.perform());
+}
+
+function generateQuickSortHtml() {
+    const mainElement = getMainElement();
+    if (!mainElement) { console.log('main element not found!'); return; }
+
+    mainElement.innerHTML = `
+        <div class="content">
+            <div class="header-section">Quick Sort</div>
+            <div class="input-section">
+                <label for="quick-sort-input">Algorithm Input</label>
+                <input id="quick-sort-input" type="text" aria-label="algorithm-input">
+                <button id="quick-sort-input-btn" type="button">OK</button>
+            </div>
+            <div class="result-section">
+                <p>Result</p>
+                <textarea id="quick-sort-result" readonly>1 - 2 - 3 - 4</textarea>
+            </div>
+        </div>
+    `;
+
+    const quickSortInputButton = document.querySelector("#quick-sort-input-btn");
+    if (!quickSortInputButton) { console.log("Quick Sort Input Button not found!"); return; }
+    quickSortInputButton.addEventListener("click", () => QuickSort.perform());
+}
+
+function generateHeapSortHtml() {
+    const mainElement = getMainElement();
+    if (!mainElement) { console.log('main element not found!'); return; }
+
+    mainElement.innerHTML = `
+        <div class="content">
+            <div class="header-section">Heap Sort</div>
+            <div class="input-section">
+                <label for="heap-sort-input">Algorithm Input</label>
+                <input id="heap-sort-input" type="text" aria-label="algorithm-input">
+                <button id="heap-sort-input-btn" type="button">OK</button>
+            </div>
+            <div class="result-section">
+                <p>Result</p>
+                <textarea id="heap-sort-result" readonly>1 - 2 - 3 - 4</textarea>
+            </div>
+        </div>
+    `;
+
+    const heapSortInputButton = document.querySelector("#heap-sort-input-btn");
+    if (!heapSortInputButton) { console.log("Heap Sort Input Button not found!"); return; }
+    heapSortInputButton.addEventListener("click", () => HeapSort.perform());
+}
+
+function getMainElement() {
+    return document.querySelector('.main');
+}

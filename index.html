@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Document</title>
+        <link rel="stylesheet" href="styles.css">
+        <script src="bubblesort.js" type="module" defer></script>
+        <script src="script.js" type="module" defer></script>
+
+        <!-- Google font -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link
+            href="https://fonts.googleapis.com/css2?family=Cascadia+Code:ital,wght@0,200..700;1,200..700&family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap"
+            rel="stylesheet">
+    </head>
+    <body>
+        <div class="container">
+            <div class="sidebar">
+                <div class="sidebar-header">
+                    Algorithm List
+                </div>
+                <div class="sidebar-content">
+                    <ul class="sidebar-list">
+                        <li>
+                            <button class="btn-algorithm"
+                                data-algo-type="bubble-sort"
+                                type="button">Bubble Sort</button>
+                        </li>
+                        <li>
+                            <button class="btn-algorithm"
+                                data-algo-type="insertion-sort"
+                                type="button">Insertion Sort</button>
+                        </li>
+                        <li>
+                            <button class="btn-algorithm"
+                                data-algo-type="merge-sort" type="button">Merge
+                                Sort</button>
+                        </li>
+                        <li>
+                            <button class="btn-algorithm"
+                                data-algo-type="quick-sort" type="button">Quick
+                                Sort</button>
+                        </li>
+                        <li>
+                            <button class="btn-algorithm"
+                                data-algo-type="heap-sort" type="button">Heap
+                                Sort</button>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="main">
+                <div class="content">
+                    <div class="header-section">Algorithm Name</div>
+                    <div class="input-section">
+                        <label for>Algorithm Input</label>
+                        <input type="text" aria-label="algorithm-input">
+                    </div>
+                    <div class="result-section">
+                        <p>Result</p>
+                        <p>1 - 2 - 3 - 4</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

@@ -1,0 +1,48 @@
+body {
+    margin: 0;
+    font-family: "Cascadia Code", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 700;
+    font-style: normal;
+}
+
+.container {
+    display: flex;
+    flex-direction: row;
+}
+
+.sidebar {
+    display: flex;
+    flex-direction: column;
+    background-color: cyan;
+    flex-grow: 1;
+}
+
+.sidebar-header {}
+
+.sidebar-list {
+    list-style-type: none;
+}
+
+.btn-algorithm {
+    background-color: greenyellow;
+    border: none;
+    border-radius: 10px;
+    margin: 0.2rem;
+    padding: 0.2rem;
+    cursor: pointer;
+}
+
+.main {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-color: coral;
+    flex-grow: 2;
+}
+
+.header-section{
+    text-align: center;
+    margin: 1rem;
+}
