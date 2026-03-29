@@ -69,7 +69,7 @@ function generateBubbleSortHtml() {
             </div>
             <div class="result-section">
                 <p>Result</p>
-                <textarea id="bubble-sort-result" readonly>1 - 2 - 3 - 4</textarea>
+                <textarea id="bubble-sort-result" readonly></textarea>
             </div>
         </div>
     `;
@@ -96,7 +96,7 @@ function generateInsertionSortHtml() {
             </div>
             <div class="result-section">
                 <p>Result</p>
-                <textarea id="insertion-sort-result" readonly>1 - 2 - 3 - 4</textarea>
+                <textarea id="insertion-sort-result" readonly></textarea>
             </div>
         </div>
     `;
@@ -123,7 +123,7 @@ function generateMergeSortHtml() {
             </div>
             <div class="result-section">
                 <p>Result</p>
-                <textarea id="merge-sort-result" readonly>1 - 2 - 3 - 4</textarea>
+                <textarea id="merge-sort-result" readonly></textarea>
             </div>
         </div>
     `;
@@ -147,7 +147,7 @@ function generateQuickSortHtml() {
             </div>
             <div class="result-section">
                 <p>Result</p>
-                <textarea id="quick-sort-result" readonly>1 - 2 - 3 - 4</textarea>
+                <textarea id="quick-sort-result" readonly></textarea>
             </div>
         </div>
     `;
@@ -171,7 +171,7 @@ function generateHeapSortHtml() {
             </div>
             <div class="result-section">
                 <p>Result</p>
-                <textarea id="heap-sort-result" readonly>1 - 2 - 3 - 4</textarea>
+                <textarea id="heap-sort-result" readonly></textarea>
             </div>
         </div>
     `;
