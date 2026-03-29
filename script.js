@@ -22,6 +22,7 @@ function addEventListenersForButtons() {
     const bubbleSortButton = document.querySelector('[data-algo-type="bubble-sort"]');
     if (!bubbleSortButton) {
         console.log("Bubble Sort Button not found on the page");
+
         return;
     }
     bubbleSortButton.addEventListener('click', generateBubbleSortHtml);
@@ -29,6 +30,7 @@ function addEventListenersForButtons() {
     const insertionSortButton = document.querySelector('[data-algo-type="insertion-sort"]');
     if (!insertionSortButton) {
         console.log("Insertion Sort Button not found on the page");
+
         return;
     }
     insertionSortButton.addEventListener('click', generateInsertionSortHtml);
@@ -36,6 +38,7 @@ function addEventListenersForButtons() {
     const mergeSortButton = document.querySelector('[data-algo-type="merge-sort"]');
     if (!mergeSortButton) {
         console.log("Merge Sort Button not found on the page");
+
         return;
     }
     mergeSortButton.addEventListener('click', generateMergeSortHtml);
@@ -43,6 +46,7 @@ function addEventListenersForButtons() {
     const quickSortButton = document.querySelector('[data-algo-type="quick-sort"]');
     if (!quickSortButton) {
         console.log("Quick Sort Button not found on the page");
+
         return;
     }
     quickSortButton.addEventListener('click', generateQuickSortHtml);
@@ -50,6 +54,7 @@ function addEventListenersForButtons() {
     const heapSortButton = document.querySelector('[data-algo-type="heap-sort"]');
     if (!heapSortButton) {
         console.log("Heap Sort Button not found on the page");
+
         return;
     }
     heapSortButton.addEventListener('click', generateHeapSortHtml);
@@ -57,7 +62,11 @@ function addEventListenersForButtons() {
 
 function generateBubbleSortHtml() {
     const mainElement = getMainElement();
-    if (!mainElement) { console.log('main element not found!'); return; }
+    if (!mainElement) {
+        console.log('main element not found!');
+
+        return;
+    }
 
     mainElement.innerHTML = `
         <div class="content">
@@ -77,14 +86,20 @@ function generateBubbleSortHtml() {
     const bubbleSortInputButton = document.querySelector("#bubble-sort-input-btn");
     if (!bubbleSortInputButton) {
         console.log("Bubble Sort Input Button not found!");
+
         return;
     }
+
     bubbleSortInputButton.addEventListener("click", () => BubbleSort.perform());
 }
 
 function generateInsertionSortHtml() {
     const mainElement = getMainElement();
-    if (!mainElement) { console.log('main element not found!'); return; }
+    if (!mainElement) {
+        console.log('main element not found!');
+        
+        return;
+    }
 
     mainElement.innerHTML = `
         <div class="content">
@@ -104,14 +119,20 @@ function generateInsertionSortHtml() {
     const insertionSortInputButton = document.querySelector("#insertion-sort-input-btn");
     if (!insertionSortInputButton) {
         console.log("Insertion Sort Input Button not found!");
+
         return;
     }
+
     insertionSortInputButton.addEventListener("click", () => InsertionSort.perform());
 }
 
 function generateMergeSortHtml() {
     const mainElement = getMainElement();
-    if (!mainElement) { console.log('main element not found!'); return; }
+    if (!mainElement) {
+        console.log('main element not found!');
+        
+        return;
+    }
 
     mainElement.innerHTML = `
         <div class="content">
@@ -129,13 +150,22 @@ function generateMergeSortHtml() {
     `;
 
     const mergeSortInputButton = document.querySelector("#merge-sort-input-btn");
-    if (!mergeSortInputButton) { console.log("Merge Sort Input Button not found!"); return; }
+    if (!mergeSortInputButton) {
+        console.log("Merge Sort Input Button not found!");
+
+        return;
+    }
+
     mergeSortInputButton.addEventListener("click", () => MergeSort.perform());
 }
 
 function generateQuickSortHtml() {
     const mainElement = getMainElement();
-    if (!mainElement) { console.log('main element not found!'); return; }
+    if (!mainElement) {
+        console.log('main element not found!');
+
+        return;
+    }
 
     mainElement.innerHTML = `
         <div class="content">
@@ -153,13 +183,21 @@ function generateQuickSortHtml() {
     `;
 
     const quickSortInputButton = document.querySelector("#quick-sort-input-btn");
-    if (!quickSortInputButton) { console.log("Quick Sort Input Button not found!"); return; }
+    if (!quickSortInputButton) {
+        console.log("Quick Sort Input Button not found!");
+
+        return;
+    }
     quickSortInputButton.addEventListener("click", () => QuickSort.perform());
 }
 
 function generateHeapSortHtml() {
     const mainElement = getMainElement();
-    if (!mainElement) { console.log('main element not found!'); return; }
+    if (!mainElement) {
+        console.log('main element not found!');
+
+        return;
+    }
 
     mainElement.innerHTML = `
         <div class="content">
@@ -177,7 +215,12 @@ function generateHeapSortHtml() {
     `;
 
     const heapSortInputButton = document.querySelector("#heap-sort-input-btn");
-    if (!heapSortInputButton) { console.log("Heap Sort Input Button not found!"); return; }
+    if (!heapSortInputButton) {
+        console.log("Heap Sort Input Button not found!");
+        
+        return;
+    }
+    
     heapSortInputButton.addEventListener("click", () => HeapSort.perform());
 }
 
