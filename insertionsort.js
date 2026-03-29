@@ -8,7 +8,7 @@ function perform() {
     const inputValue = inputElement.value;
     const processedInput = processInput(inputValue);
     if (!processedInput) {
-        console.log("input not valid!");
+        alert("Invalid input! Please enter space-separated numbers.");
         return;
     }
 

@@ -13,8 +13,7 @@ function perform() {
     // validate && process
     const processedInput = processInput(inputValue);
     if (!processedInput) {
-        console.log("input not valid!");
-
+        alert("Invalid input! Please enter space-separated numbers.");
         return;
     }
     // buble sort
