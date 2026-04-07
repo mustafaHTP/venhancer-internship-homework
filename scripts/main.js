@@ -1,8 +1,4 @@
-import * as BubbleSort from "./bubblesort.js";
-import * as InsertionSort from "./insertionsort.js";
-import * as MergeSort from "./mergesort.js";
-import * as QuickSort from "./quicksort.js";
-import * as HeapSort from "./heapsort.js";
+import { AlgorithmFactory } from "./algorithmFactory.js";
 
 /**
  * 1. Bubble sort
@@ -90,7 +86,10 @@ function generateBubbleSortHtml() {
         return;
     }
 
-    bubbleSortInputButton.addEventListener("click", () => BubbleSort.perform());
+    bubbleSortInputButton.addEventListener("click", () => {
+        const bubbleSort = AlgorithmFactory.create("bubbleSort");
+        bubbleSort.perform();
+    });
 }
 
 function generateInsertionSortHtml() {
@@ -123,7 +122,10 @@ function generateInsertionSortHtml() {
         return;
     }
 
-    insertionSortInputButton.addEventListener("click", () => InsertionSort.perform());
+    insertionSortInputButton.addEventListener("click", () => {
+        const insertionSort = AlgorithmFactory.create("insertionSort");
+        insertionSort.perform();
+    });
 }
 
 function generateMergeSortHtml() {
@@ -156,7 +158,10 @@ function generateMergeSortHtml() {
         return;
     }
 
-    mergeSortInputButton.addEventListener("click", () => MergeSort.perform());
+    mergeSortInputButton.addEventListener("click", () => {
+        const mergeSort = AlgorithmFactory.create("mergeSort");
+        mergeSort.perform();
+    });
 }
 
 function generateQuickSortHtml() {
@@ -188,7 +193,10 @@ function generateQuickSortHtml() {
 
         return;
     }
-    quickSortInputButton.addEventListener("click", () => QuickSort.perform());
+    quickSortInputButton.addEventListener("click", () => {
+        const quickSort = AlgorithmFactory.create("quickSort");
+        quickSort.perform();
+    });
 }
 
 function generateHeapSortHtml() {
@@ -221,7 +229,10 @@ function generateHeapSortHtml() {
         return;
     }
     
-    heapSortInputButton.addEventListener("click", () => HeapSort.perform());
+    heapSortInputButton.addEventListener("click", () => {
+        const heapSort = AlgorithmFactory.create("heapSort");
+        heapSort.perform();
+    });
 }
 
 function getMainElement() {
