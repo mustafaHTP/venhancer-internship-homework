@@ -1,8 +1,9 @@
-import * as BubbleSort from "./bubblesort.js";
-import * as InsertionSort from "./insertionsort.js";
-import * as MergeSort from "./mergesort.js";
-import * as QuickSort from "./quicksort.js";
-import * as HeapSort from "./heapsort.js";
+import { AlgorithmRunner } from "./algorithm.js";
+import { BubbleSort } from "./bubblesort.js"
+import { InsertionSort } from "./insertionsort.js"
+import { MergeSort } from "./mergesort.js"
+import { HeapSort } from "./heapsort.js"
+import { QuickSort } from "./quicksort.js"
 
 /**
  * 1. Bubble sort
@@ -90,14 +91,18 @@ function generateBubbleSortHtml() {
         return;
     }
 
-    bubbleSortInputButton.addEventListener("click", () => BubbleSort.perform());
+    bubbleSortInputButton.addEventListener("click", () => {
+        const bubbleSort = new BubbleSort();
+        const algorithmRunner = new AlgorithmRunner();
+        algorithmRunner.run(bubbleSort);
+    });
 }
 
 function generateInsertionSortHtml() {
     const mainElement = getMainElement();
     if (!mainElement) {
         console.log('main element not found!');
-        
+
         return;
     }
 
@@ -123,14 +128,18 @@ function generateInsertionSortHtml() {
         return;
     }
 
-    insertionSortInputButton.addEventListener("click", () => InsertionSort.perform());
+    insertionSortInputButton.addEventListener("click", () => {
+        const insertionSort = new InsertionSort();
+        const algorithmRunner = new AlgorithmRunner();
+        algorithmRunner.run(insertionSort);
+    });
 }
 
 function generateMergeSortHtml() {
     const mainElement = getMainElement();
     if (!mainElement) {
         console.log('main element not found!');
-        
+
         return;
     }
 
@@ -156,7 +165,11 @@ function generateMergeSortHtml() {
         return;
     }
 
-    mergeSortInputButton.addEventListener("click", () => MergeSort.perform());
+    mergeSortInputButton.addEventListener("click", () => {
+        const mergeSort = new MergeSort();
+        const algorithmRunner = new AlgorithmRunner();
+        algorithmRunner.run(mergeSort);
+    });
 }
 
 function generateQuickSortHtml() {
@@ -188,7 +201,11 @@ function generateQuickSortHtml() {
 
         return;
     }
-    quickSortInputButton.addEventListener("click", () => QuickSort.perform());
+    quickSortInputButton.addEventListener("click", () => {
+        const quickSort = new QuickSort();
+        const algorithmRunner = new AlgorithmRunner();
+        algorithmRunner.run(quickSort);
+    });
 }
 
 function generateHeapSortHtml() {
@@ -217,11 +234,15 @@ function generateHeapSortHtml() {
     const heapSortInputButton = document.querySelector("#heap-sort-input-btn");
     if (!heapSortInputButton) {
         console.log("Heap Sort Input Button not found!");
-        
+
         return;
     }
-    
-    heapSortInputButton.addEventListener("click", () => HeapSort.perform());
+
+    heapSortInputButton.addEventListener("click", () => {
+        const heapSort = new HeapSort();
+        const algorithmRunner = new AlgorithmRunner();
+        algorithmRunner.run(heapSort);
+    });
 }
 
 function getMainElement() {

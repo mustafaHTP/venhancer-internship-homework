@@ -1,87 +1,116 @@
-function perform() {
-    const inputElement = document.querySelector("#heap-sort-input");
-    if (!inputElement) {
-        console.log("heap sort input element not found");
-        return;
+import { Algorithm } from "./algorithm.js";
+
+export class HeapSort extends Algorithm {
+    perform() {
+        console.log("HeapSort running");
+        // get input value
+        const inputElement = document.querySelector("#heap-sort-input");
+        if (!inputElement) {
+            console.log("heap sort input element not found");
+
+            return;
+        }
+
+        const inputValue = inputElement.value;
+        console.log(`input value: ${inputValue}`);
+
+        // validate && process
+        const processedInput = this.#processInput(inputValue);
+        if (!processedInput) {
+            alert("Invalid input! Please enter space-separated numbers.");
+            return;
+        }
+        // heap sort
+        this.#heapSort(processedInput);
+        // get result
+        console.log(processedInput);
+        // update result element
+        const resultElement = document.querySelector("#heap-sort-result");
+        if (!resultElement) {
+            console.log("heap algo. result element not found");
+
+            return;
+        }
+
+        resultElement.textContent = processedInput;
     }
 
-    const inputValue = inputElement.value;
-    const processedInput = processInput(inputValue);
-    if (!processedInput) {
-        alert("Invalid input! Please enter space-separated numbers.");
-        return;
+    #heapSort(arr) {
+        const n = arr.length;
+
+        for (let i = Math.floor(n / 2) - 1; i >= 0; i--) {
+            this.#heapify(arr, n, i);
+        }
+
+        for (let i = n - 1; i >= 0; i--) {
+            this.#swap(arr, 0, i);
+            this.#heapify(arr, i, 0);
+        }
     }
 
-    heapSort(processedInput);
+    #heapify(arr, n, i) {
+        let largest = i;
+        const left = 2 * i + 1;
+        const right = 2 * i + 2;
 
-    const resultElement = document.querySelector("#heap-sort-result");
-    if (!resultElement) {
-        console.log("heap sort result element not found");
-        return;
+        if (left < n && arr[left] > arr[largest]) largest = left;
+        if (right < n && arr[right] > arr[largest]) largest = right;
+
+        if (largest !== i) {
+            this.#swap(arr, i, largest);
+            this.#heapify(arr, n, largest);
+        }
     }
 
-    resultElement.textContent = processedInput;
-}
-
-function heapSort(arr) {
-    const n = arr.length;
-
-    for (let i = Math.floor(n / 2) - 1; i >= 0; i--) {
-        heapify(arr, n, i);
+    #swap(arr, a, b) {
+        const temp = arr[a];
+        arr[a] = arr[b];
+        arr[b] = temp;
     }
 
-    for (let i = n - 1; i >= 0; i--) {
-        swap(arr, 0, i);
-        heapify(arr, i, 0);
-    }
-}
+    #processInput(input) {
+        // validate
+        if (!this.#isValidInput(input)) return undefined;
+        // if it is valid, convert to number array
 
-function heapify(arr, n, i) {
-    let largest = i;
-    const left = 2 * i + 1;
-    const right = 2 * i + 2;
+        const algorithmInput = [];
+        const preProcessedInput = this.#preProcessInput(input);
+        for (let index = 0; index < preProcessedInput.length; index++) {
+            algorithmInput.push(preProcessedInput[index]);
+        }
 
-    if (left < n && arr[left] > arr[largest]) largest = left;
-    if (right < n && arr[right] > arr[largest]) largest = right;
-
-    if (largest !== i) {
-        swap(arr, i, largest);
-        heapify(arr, n, largest);
-    }
-}
-
-function swap(arr, a, b) {
-    const temp = arr[a];
-    arr[a] = arr[b];
-    arr[b] = temp;
-}
-
-function processInput(input) {
-    if (!isValidInput(input)) return undefined;
-
-    return preProcessInput(input);
-}
-
-function isValidInput(input) {
-    if (!input) return false;
-
-    input = input.trim();
-    const inputElements = input.split(" ");
-
-    for (let element of inputElements) {
-        if (!isNumber(element)) return false;
+        return algorithmInput;
     }
 
-    return true;
-}
+    #isValidInput(input) {
+        if (!input) return false;
+        // split and check every item is valid
+        // first trim it
+        input = input.trim();
+        // split it and check every element is number
+        const inputElements = input.split(" ");
+        for (let index = 0; index < inputElements.length; index++) {
+            const inputElement = inputElements[index];
+            if (!this.#isNumber(inputElement)) return false;
+        }
 
-function preProcessInput(input) {
-    input = input.trim();
-    return input.split(" ").map(x => Number(x));
-}
+        return true;
+    }
 
-function isNumber(value) {
-    return typeof value === "string" && value.trim() !== "" && !isNaN(Number(value));
-}
+    #preProcessInput(input) {
+        input = input.trim();
+        const inputElements = input.split(" ");
+        const preProcessedInput = [];
+        for (let index = 0; index < inputElements.length; index++) {
+            const inputElement = inputElements[index];
+            const numberElement = Number(inputElement);
+            preProcessedInput.push(numberElement);
+        }
 
-export { perform }
+        return preProcessedInput;
+    }
+
+    #isNumber(value) {
+        return typeof value === "string" && !isNaN(Number(value)) && !isNaN(parseFloat(value));
+    }
+}
